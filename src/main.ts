@@ -41,10 +41,17 @@ function template(): string {
     <div class="cash-card"><small>AVAILABLE CASH</small><b data-slot="money">$4,200</b></div>
     <div class="vehicle-card"><small>STATUS</small><b data-slot="vehicle">ON FOOT</b><span data-slot="district">SUNSET BOULEVARD</span></div>
     <div class="speed-card"><b data-slot="speed">0</b><span>KM/H</span></div>
-    <div class="minimap-wrap"><canvas class="minimap" width="220" height="180"></canvas><div class="map-label">LIVE MAP <span>◉</span></div></div>
+    <div class="minimap-wrap"><canvas class="minimap" width="220" height="180"></canvas><div class="map-label">LIVE MAP <span>◉</span></div><button class="map-open-btn" data-action="map">OPEN CITY MAP <span>M</span></button></div>
     <div class="crosshair"><i></i><i></i></div>
     <div class="toast" data-slot="toast"></div>
     <div class="hud-footer"><span><kbd>W A S D</kbd> MOVE / DRIVE</span><span><kbd>E</kbd> ENTER / EXIT</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>ESC</kbd> PAUSE</span></div>
+    <div class="map-overlay" data-map-overlay>
+      <div class="map-panel">
+        <div class="map-panel-head"><div><span class="eyebrow">COASTLINE CITY / NAVIGATION</span><h2>City map</h2><p>Every district. Every shoreline. Find your next route.</p></div><button class="map-close-btn" data-action="map">CLOSE <span>×</span></button></div>
+        <canvas class="full-map" width="980" height="650"></canvas>
+        <div class="map-legend"><span><i class="legend-dot player"></i> YOU</span><span><i class="legend-dot mission"></i> CONTRACT</span><span><i class="legend-dot venue"></i> VENUE</span><span><i class="legend-dot district"></i> DISTRICT</span></div>
+      </div>
+    </div>
   </section>
   <section class="screen overlay" data-screen="pause"><div class="modal"><span class="eyebrow">COASTLINE CITY / PAUSED</span><h2>Take five.</h2><p>The city will still be glowing when you get back.</p><button class="primary-btn" data-action="resume">RESUME <span>↗</span></button><button class="ghost-btn" data-action="quit">RETURN TO TITLE</button></div></section>
   <section class="screen overlay" data-screen="results"><div class="modal result-modal"><span class="eyebrow">CONTRACT REPORT</span><h2 data-slot="resultTitle">Run complete.</h2><p data-slot="resultCopy"></p><div class="result-number"><small>FINAL BALANCE</small><b data-slot="resultMoney">$0</b></div><button class="primary-btn" data-action="play">RUN IT BACK <span>↗</span></button><button class="ghost-btn" data-action="quit">RETURN TO TITLE</button></div></section>`
@@ -76,6 +83,41 @@ function renderMinimap(): void {
     ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = item.kind === 'player' ? 12 : 6; ctx.fill(); ctx.shadowBlur = 0
   }
 }
+function renderCityMap(): void {
+  const map = ui.querySelector<HTMLCanvasElement>('.full-map')!
+  const ctx = map.getContext('2d')!
+  const w = map.width; const h = map.height
+  ctx.clearRect(0, 0, w, h)
+  ctx.fillStyle = '#071c34'; ctx.fillRect(0, 0, w, h)
+  ctx.strokeStyle = 'rgba(126,249,255,.08)'; ctx.lineWidth = 1
+  for (let x = 40; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke() }
+  for (let y = 35; y < h; y += 35) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke() }
+  const sx = (x: number) => 110 + ((x + 150) / 300) * 760
+  const sy = (z: number) => 54 + ((z + 140) / 280) * 530
+  const coast = [[-138,118],[-116,91],[-128,58],[-112,32],[-126,4],[-117,-24],[-132,-58],[-112,-91],[-79,-120],[-42,-133],[-8,-119],[24,-136],[68,-122],[108,-128],[137,-96],[124,-61],[142,-27],[126,4],[137,36],[116,67],[108,106],[70,126],[35,113],[2,133],[-34,116],[-70,130],[-108,126]]
+  ctx.beginPath(); coast.forEach(([x, z], i) => i ? ctx.lineTo(sx(x), sy(z)) : ctx.moveTo(sx(x), sy(z))); ctx.closePath()
+  ctx.fillStyle = '#40553f'; ctx.shadowColor = 'rgba(86,220,190,.2)'; ctx.shadowBlur = 22; ctx.fill(); ctx.shadowBlur = 0
+  ctx.strokeStyle = '#9dbf9b'; ctx.lineWidth = 3; ctx.stroke()
+  ctx.fillStyle = 'rgba(212,181,123,.24)'; ctx.fill()
+  const districts = [
+    ['MERIDIAN HEIGHTS', -75, 74, '#c77b7c'], ['SUNSET BOULEVARD', -5, 54, '#e7bf78'], ['DOWNTOWN CORE', 4, -4, '#7ef9ff'],
+    ['BLUEWATER MARINA', -91, -49, '#70b9d7'], ['FOUNDRY ROW', 82, -63, '#c99577'], ['COASTLINE AIRPORT', 101, 67, '#b69adb'],
+  ]
+  ctx.font = '800 15px ManusCC0, sans-serif'; ctx.textAlign = 'center'
+  for (const [name, x, z, color] of districts) { ctx.fillStyle = String(color); ctx.globalAlpha = .86; ctx.fillText(String(name), sx(Number(x)), sy(Number(z))); ctx.globalAlpha = 1 }
+  ctx.strokeStyle = 'rgba(245,232,208,.62)'; ctx.lineWidth = 7; ctx.lineCap = 'round'
+  for (const x of [-125, -82, -42, 0, 42, 82, 122]) { ctx.beginPath(); ctx.moveTo(sx(x), sy(-130)); ctx.lineTo(sx(x), sy(130)); ctx.stroke() }
+  for (const z of [-118, -76, -36, 6, 48, 90, 128]) { ctx.beginPath(); ctx.moveTo(sx(-145), sy(z)); ctx.lineTo(sx(145), sy(z)); ctx.stroke() }
+  ctx.strokeStyle = '#ffcf7c'; ctx.lineWidth = 3
+  ctx.beginPath(); ctx.moveTo(sx(-135), sy(102)); ctx.bezierCurveTo(sx(-40), sy(60), sx(38), sy(88), sx(132), sy(42)); ctx.stroke()
+  for (const item of game.mapObjects) {
+    const x = sx(item.x); const y = sy(item.z)
+    ctx.beginPath(); ctx.arc(x, y, item.kind === 'player' ? 9 : 6, 0, Math.PI * 2)
+    ctx.fillStyle = item.kind === 'player' ? '#fff1c7' : item.kind === 'target' ? '#ff8b62' : item.kind === 'start' ? '#ffd35c' : '#7ef9ff'
+    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0
+  }
+  for (const [x, z, color] of [[0, -99, '#ff7c9c'], [80, -90, '#7ef9ff'], [12, 112, '#ffc57f']]) { ctx.fillStyle = String(color); ctx.fillRect(sx(Number(x)) - 5, sy(Number(z)) - 5, 10, 10) }
+}
 function THREE_MAP(value: number, _min: number, _size: number): number { return ((value + 150) / 300) * 220 }
 
 async function loadSound(url: string): Promise<AudioBuffer | undefined> {
@@ -99,6 +141,7 @@ function updateHud(): void {
   toast.textContent = game.toastVisible ? game.toastMessage : ''
   toast.classList.toggle('show', game.toastVisible)
   renderMinimap()
+  if (ui.querySelector<HTMLElement>('[data-map-overlay]')?.classList.contains('open')) renderCityMap()
 }
 
 function start(): void {
@@ -113,6 +156,11 @@ function start(): void {
 function pause(): void { if (game.mode === 'playing') { game.pause(); setScreen('pause'); input.unlockPointer() } }
 function resume(): void { if (game.mode === 'paused') { game.resume(); setScreen('hud') } }
 function quit(): void { game.toTitle(); setScreen('title'); input.unlockPointer() }
+function toggleMap(): void {
+  const overlay = ui.querySelector<HTMLElement>('[data-map-overlay]')!
+  overlay.classList.toggle('open')
+  if (overlay.classList.contains('open')) { renderCityMap(); input.unlockPointer() }
+}
 
 ui.innerHTML = template()
 ui.addEventListener('click', event => {
@@ -124,6 +172,10 @@ ui.addEventListener('click', event => {
   else if (action === 'pause') pause()
   else if (action === 'resume') resume()
   else if (action === 'quit') quit()
+  else if (action === 'map') toggleMap()
+})
+document.addEventListener('keydown', event => {
+  if (event.key.toLowerCase() === 'm' && game?.mode === 'playing') toggleMap()
 })
 canvas.addEventListener('click', () => { if (game?.mode === 'playing') input.lockPointer() })
 

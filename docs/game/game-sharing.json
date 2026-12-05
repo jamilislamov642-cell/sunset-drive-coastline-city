@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "publicationOrigin": "https://sunsetdrive-khatlngy.manus.game",
+  "title": "Sunset Drive: Coastline City",
+  "description": "Explore a neon coastal metropolis, run original contracts, tune cars, discover garages, and chase the sunset from downtown to the marina and airport.",
+  "defaultCaptions": {
+    "x": "Sunset Drive: Coastline City — a neon coastal action-driving sandbox.",
+    "facebook": "Explore Coastline City in Sunset Drive.",
+    "reddit": "A neon coastal open-world driving prototype with missions, cars, boats, and airport traffic.",
+    "discord": "Sunset Drive: Coastline City"
+  },
+  "assets": {
+    "og": {
+      "digest": "sha256:fd3018d4a916126f5a9cdf8fc8a52a9fb3e6d2e5dd363d17fd8627b5bcbbc44c",
+      "path": "share/fd3018d4a916126f5a9cdf8fc8a52a9fb3e6d2e5dd363d17fd8627b5bcbbc44c.png",
+      "mime": "image/png",
+      "width": 2816,
+      "height": 1584,
+      "sizeBytes": 6792391,
+      "sourcePath": "assets/share/og.png"
+    },
+    "favicon": {
+      "digest": "sha256:59f7fa1831b18ae3128555f12c09f46aad7796fdd8faddb46dae14cf99139f16",
+      "path": "share/59f7fa1831b18ae3128555f12c09f46aad7796fdd8faddb46dae14cf99139f16.png",
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "sizeBytes": 8480,
+      "sourcePath": "assets/share/favicon.png"
+    }
+  }
+}

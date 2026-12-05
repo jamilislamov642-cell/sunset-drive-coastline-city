@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://sunsetdrive-khatlngy.manus.game"><strong>Play the live preview</strong></a>
+  <a href="https://jamilislamov642-cell.github.io/sunset-drive-coastline-city/"><strong>Play on GitHub Pages</strong></a>
+  ·
+  <a href="https://sunsetdrive-khatlngy.manus.game">Manus preview</a>
   ·
   <a href="#features">Features</a>
   ·
@@ -78,6 +80,18 @@ This is a browser-playable 3D action-driving sandbox focused on atmosphere, move
   <img src="docs/screenshots/pause.png" alt="Sunset Drive pause screen" width="48%">
   <img src="docs/screenshots/title-screen.png" alt="Sunset Drive title screen" width="48%">
 </p>
+
+<p align="center">
+  <img src="docs/screenshots/city-map.png" alt="Full Coastline City map overlay" width="78%">
+</p>
+
+## Play from GitHub
+
+The repository includes a self-contained production build under `docs/game/` and a polished launch page for GitHub Pages:
+
+**[Launch the GitHub Pages game](https://jamilislamov642-cell.github.io/sunset-drive-coastline-city/)**
+
+In the game, press `M` or choose **OPEN CITY MAP** to see the island layout, districts, contracts, landmarks, and venue markers.
 
 ## Controls
 

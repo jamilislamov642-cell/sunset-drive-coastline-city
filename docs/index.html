@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunset Drive: Coastline City</title>
+  <style>
+    :root{color-scheme:dark;--ink:#071321;--cream:#f7edda;--sand:#e5c990;--cyan:#7ef9ff;--coral:#ff8b62}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 76% 20%,#3a315f 0,#182e4a 24%,var(--ink) 62%);color:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:52px 0 64px}.eyebrow{color:var(--sand);font-size:11px;font-weight:800;letter-spacing:.2em}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.hero h1{margin:18px 0 0;font-size:clamp(54px,9vw,112px);line-height:.82;letter-spacing:-.08em}.hero h1 em{color:var(--coral);font-style:italic}.hero p{max-width:590px;color:#b9c4d3;font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid rgba(126,249,255,.35);color:var(--cream);text-decoration:none;font-weight:800;letter-spacing:.1em;font-size:11px;background:rgba(13,36,59,.72);transition:.2s}.btn.primary{background:var(--coral);border-color:var(--coral);color:var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.28)}.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}.btn.primary:hover{box-shadow:5px 8px 0 rgba(0,0,0,.28)}.hero-art{border:1px solid rgba(126,249,255,.25);box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden;background:#081a2d}.hero-art img{display:block;width:100%;height:auto}.section{margin-top:62px}.section h2{font-size:28px;letter-spacing:-.04em}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery img{width:100%;display:block;border:1px solid rgba(245,232,208,.16)}.footer{display:flex;justify-content:space-between;gap:16px;margin-top:62px;padding-top:18px;border-top:1px solid rgba(245,232,208,.14);color:#8292a5;font-size:12px}@media(max-width:800px){.hero{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.hero-art{order:-1}}@media(max-width:520px){main{width:min(100% - 28px,1180px);padding-top:30px}.gallery{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:8px}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">COASTLINE CITY / BROWSER GAME</div><h1>Sunset<br><em>Drive</em></h1><p>Explore a dense fictional coastal city with drivable cars, boats, aircraft, contracts, markets, garages, nightlife, and a full city map.</p><div class="actions"><a class="btn primary" href="game/">PLAY THE GAME ↗</a><a class="btn" href="https://github.com/jamilislamov642-cell/sunset-drive-coastline-city">VIEW SOURCE ↗</a><a class="btn" href="https://github.com/jamilislamov642-cell/sunset-drive-coastline-city#screenshots">SEE README ↗</a></div></div>
+      <div class="hero-art"><img src="screenshots/title-screen.png" alt="Sunset Drive title screen"></div>
+    </section>
+    <section class="section"><div class="eyebrow">FIELD NOTES / 001</div><h2>Built for the long way home.</h2><div class="gallery"><img src="screenshots/gameplay.png" alt="Coastline City gameplay"><img src="screenshots/mission.png" alt="Active mission in Coastline City"><img src="screenshots/city-map.png" alt="Full Coastline City map"></div></section>
+    <div class="footer"><span>Original fictional game world • Three.js + TypeScript</span><span>Press M in-game to open the city map</span></div>
+  </main>
+</body>
+</html>

@@ -133,18 +133,12 @@ export class Game {
     fill.position.set(-18, 22, -30)
     this.scene.add(fill)
 
-    const ground = box(360, 1, 290, new THREE.MeshStandardMaterial({ color: '#39404d', roughness: 1 }))
-    ground.position.set(0, -0.55, 0)
-    ground.receiveShadow = true
-    this.city.add(ground)
-    const ocean = box(250, 0.7, 80, WATER)
-    ocean.position.set(-130, -0.2, -60)
+    const ocean = box(460, 0.7, 360, WATER)
+    ocean.position.set(0, -0.2, 0)
     this.city.add(ocean)
-    const shore = box(250, 0.25, 6, new THREE.MeshStandardMaterial({ color: '#cab487', roughness: 0.95 }))
-    shore.position.set(-130, -0.05, -18)
-    this.city.add(shore)
+    this.addIslandTerrain()
 
-    // A legible street grid gives the district a large-city silhouette while staying fast.
+    // A legible arterial network gives the district a large-city silhouette while staying fast.
     for (const x of [-125, -82, -42, 0, 42, 82, 122]) this.addRoad(x, 0, 5.2, 278, false)
     for (const z of [-118, -76, -36, 6, 48, 90, 128]) this.addRoad(0, z, 350, 5.2, true)
     for (let i = 0; i < 16; i++) {
@@ -155,10 +149,61 @@ export class Game {
     this.addBuildingCluster(-28, 38, 'downtown')
     this.addBuildingCluster(28, 22, 'residential')
     for (let i = 0; i < 11; i++) this.addBuildingCluster(52 + (i % 4) * 22, -102 + Math.floor(i / 4) * 32, 'industrial')
+    this.addInfillBlocks()
     this.addMarina()
     this.addAirport()
     this.addRoadsideLife()
     this.addLandmarks()
+  }
+
+  private addIslandTerrain(): void {
+    const coastline = new THREE.Shape()
+    const points = [
+      [-138, 118], [-116, 91], [-128, 58], [-112, 32], [-126, 4], [-117, -24], [-132, -58],
+      [-112, -91], [-79, -120], [-42, -133], [-8, -119], [24, -136], [68, -122], [108, -128],
+      [137, -96], [124, -61], [142, -27], [126, 4], [137, 36], [116, 67], [108, 106],
+      [70, 126], [35, 113], [2, 133], [-34, 116], [-70, 130], [-108, 126],
+    ]
+    coastline.moveTo(points[0][0], points[0][1])
+    for (const [x, z] of points.slice(1)) coastline.lineTo(x, z)
+    coastline.closePath()
+
+    const cliff = new THREE.Mesh(new THREE.ExtrudeGeometry(coastline, { depth: 1.2, bevelEnabled: true, bevelSegments: 2, bevelSize: 1.3, bevelThickness: 0.6 }), new THREE.MeshStandardMaterial({ color: '#394636', roughness: 0.98 }))
+    cliff.rotation.x = -Math.PI / 2
+    cliff.position.y = -0.58
+    cliff.receiveShadow = true
+    this.city.add(cliff)
+
+    const land = new THREE.Mesh(new THREE.ShapeGeometry(coastline), new THREE.MeshStandardMaterial({ color: '#667355', roughness: 0.94 }))
+    land.rotation.x = -Math.PI / 2
+    land.position.y = -0.02
+    land.receiveShadow = true
+    this.city.add(land)
+
+    const beach = new THREE.Mesh(new THREE.ShapeGeometry(coastline), new THREE.MeshBasicMaterial({ color: '#d4b57b', transparent: true, opacity: 0.18, side: THREE.DoubleSide }))
+    beach.scale.set(0.985, 0.985, 0.985)
+    beach.rotation.x = -Math.PI / 2
+    beach.position.y = 0.015
+    this.city.add(beach)
+
+    for (const [x, z, scale] of [[-104, 92, 1.2], [-76, 112, 0.8], [105, -93, 1.1], [84, 112, 0.7], [-120, -42, 0.65]]) {
+      const hill = new THREE.Mesh(new THREE.ConeGeometry(15 * scale, 16 * scale, 9), new THREE.MeshStandardMaterial({ color: '#526344', roughness: 1 }))
+      hill.position.set(x, 8 * scale, z)
+      hill.rotation.y = (x + z) * 0.02
+      hill.castShadow = true
+      hill.receiveShadow = true
+      this.city.add(hill)
+    }
+  }
+
+  private addInfillBlocks(): void {
+    const xCenters = [-103, -62, -21, 21, 62, 103]
+    const zCenters = [-97, -56, -15, 27, 69, 109]
+    for (const x of xCenters) for (const z of zCenters) {
+      if (x > 55 && z > 70) continue
+      const district = x > 48 && z < -50 ? 'industrial' : Math.abs(x) < 35 && z < 35 ? 'downtown' : 'residential'
+      this.addBuildingCluster(x, z, district)
+    }
   }
 
   private addRoad(x: number, z: number, width: number, length: number, horizontal: boolean): void {
@@ -178,21 +223,31 @@ export class Game {
     for (let j = 0; j < count; j++) {
       const w = district === 'downtown' ? 10 + (j % 2) * 4 : 12
       const d = district === 'downtown' ? 12 : 11
-      const h = district === 'downtown' ? 18 + ((j * 13 + Math.round(x)) % 35) : district === 'industrial' ? 6 + (j % 3) * 2 : 8 + (j % 2) * 3
-      const material = district === 'industrial' ? CONCRETE : district === 'downtown' ? GLASS : new THREE.MeshStandardMaterial({ color: j % 2 ? '#b6a7a6' : '#8a9aa6', roughness: 0.72 })
+      const h = district === 'downtown' ? 18 + Math.abs((j * 13 + Math.round(x)) % 35) : district === 'industrial' ? 6 + (j % 3) * 2 : 8 + (j % 2) * 3
+      const palette = ['#9aa8b1', '#b7a29a', '#7c8f9d', '#c18e78', '#718493']
+      const material = district === 'industrial' ? CONCRETE : district === 'downtown' ? GLASS : new THREE.MeshStandardMaterial({ color: palette[Math.abs(Math.round(x + z + j)) % palette.length], roughness: 0.72 })
       const b = box(w, h, d, material)
       b.position.set(x + (j - 1) * 15, h / 2, z + (j % 2 ? 5 : -5))
+      b.rotation.y = ((j * 17 + Math.round(x * 0.3)) % 7 - 3) * 0.025
       this.city.add(b)
       if (district !== 'industrial') {
-        for (let floor = 1; floor < Math.min(8, Math.floor(h / 4)); floor++) {
+        for (let floor = 1; floor < Math.min(12, Math.floor(h / 3.4)); floor++) {
           const windows = box(Math.max(2, w - 2), 0.18, 0.08, floor % 2 ? CORAL : NEON)
           windows.position.set(b.position.x, floor * 3.25, b.position.z + d / 2 + 0.06)
           this.city.add(windows)
+          if (floor % 3 === 0 && district === 'residential') {
+            const balcony = box(Math.max(3, w - 4), 0.12, 1.1, SIDEWALK)
+            balcony.position.set(b.position.x, floor * 3.25 - 0.35, b.position.z + d / 2 + 0.38)
+            this.city.add(balcony)
+          }
         }
       }
       const roof = box(w + 0.5, 0.25, d + 0.5, district === 'downtown' ? NEON : SIDEWALK)
       roof.position.set(b.position.x, h + 0.1, b.position.z)
       this.city.add(roof)
+      const rooftop = cylinder(district === 'industrial' ? 1.3 : 0.8, 1.2, district === 'downtown' ? NEON : CONCRETE, 8)
+      rooftop.position.set(b.position.x + (j - 1) * 1.5, h + 0.7, b.position.z)
+      this.city.add(rooftop)
     }
   }
 
@@ -249,16 +304,25 @@ export class Game {
   }
 
   private addRoadsideLife(): void {
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 64; i++) {
       const x = -136 + ((i * 37) % 270)
       const z = -128 + ((i * 61) % 245)
-      const trunk = cylinder(0.42, 4.6, new THREE.MeshStandardMaterial({ color: '#76513c', roughness: 1 }), 8)
+      const trunk = cylinder(0.34 + (i % 3) * 0.08, 4.6 + (i % 4) * 0.35, new THREE.MeshStandardMaterial({ color: '#76513c', roughness: 1 }), 8)
       trunk.position.set(x, 2.3, z)
       const crown = new THREE.Mesh(new THREE.SphereGeometry(2.2 + (i % 3) * 0.35, 8, 6), PALMS)
       crown.position.set(x, 5.7, z)
       crown.scale.set(0.6, 1.4, 0.6)
       crown.castShadow = true
       this.city.add(trunk, crown)
+    }
+    for (let i = 0; i < 36; i++) {
+      const x = -126 + (i % 12) * 23
+      const z = -110 + Math.floor(i / 12) * 72 + (i % 2 ? 7 : -7)
+      const pole = cylinder(0.07, 3.8, new THREE.MeshStandardMaterial({ color: '#24374b', metalness: 0.55, roughness: 0.4 }), 8)
+      pole.position.set(x, 1.9, z)
+      const lamp = new THREE.PointLight(i % 2 ? '#ffc48f' : '#76e8f4', 2.8, 11, 2)
+      lamp.position.set(x, 3.9, z)
+      this.city.add(pole, lamp)
     }
     for (const p of [[-48, 0, 102], [9, 0, 42], [74, 0, -26], [-8, 0, -80]]) {
       const market = box(9, 3.4, 6, new THREE.MeshStandardMaterial({ color: '#d36c50', roughness: 0.68 }))
