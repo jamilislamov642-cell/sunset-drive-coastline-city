@@ -2,3 +2,12 @@ node_modules/
 dist/
 shots/
 /.manus-webdev/preview-identity.json
+# Assets restored from assets.lock.json
+/assets/audio/coastline-drive.mp3
+/assets/audio/engine-rev.mp3
+/assets/audio/mission-ping.mp3
+/assets/audio/tire-skid.mp3
+/assets/audio/workshop-hum.mp3
+/assets/models/hero-coupe.glb
+/assets/share/favicon.png
+/assets/share/og.png

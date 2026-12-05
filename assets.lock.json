@@ -1,6 +1,76 @@
 {
   "version": 2,
-  "groups": {},
+  "groups": {
+    "audio": {
+      "name": "Audio",
+      "order": 10
+    },
+    "models": {
+      "name": "Models",
+      "order": 20
+    },
+    "share": {
+      "name": "Share",
+      "order": 30
+    }
+  },
   "bundles": {},
-  "assets": {}
+  "assets": {
+    "assets/audio/coastline-drive.mp3": {
+      "path": "/manus-storage/public/game/sha256/868507bffc65dd650276a49885b626cec904eb26b835881d5bf4de153241a82e.mp3",
+      "sha256": "sha256:868507bffc65dd650276a49885b626cec904eb26b835881d5bf4de153241a82e",
+      "size": 3930525,
+      "assetType": "audio",
+      "groupId": "audio"
+    },
+    "assets/audio/engine-rev.mp3": {
+      "path": "/manus-storage/public/game/sha256/c76f1ec874a59fa84a05bc615851eec597c4142046d742a19f25de7be782a1f6.mp3",
+      "sha256": "sha256:c76f1ec874a59fa84a05bc615851eec597c4142046d742a19f25de7be782a1f6",
+      "size": 29300,
+      "assetType": "audio",
+      "groupId": "audio"
+    },
+    "assets/audio/mission-ping.mp3": {
+      "path": "/manus-storage/public/game/sha256/8106639fc8de493ea0d77bcb05108a22cd2ae1e14b370e95255dc11cdb823422.mp3",
+      "sha256": "sha256:8106639fc8de493ea0d77bcb05108a22cd2ae1e14b370e95255dc11cdb823422",
+      "size": 13835,
+      "assetType": "audio",
+      "groupId": "audio"
+    },
+    "assets/audio/tire-skid.mp3": {
+      "path": "/manus-storage/public/game/sha256/69de67729ab52dc557107503bc8d5f613d7ebd701391a386647524f498dad828.mp3",
+      "sha256": "sha256:69de67729ab52dc557107503bc8d5f613d7ebd701391a386647524f498dad828",
+      "size": 20105,
+      "assetType": "audio",
+      "groupId": "audio"
+    },
+    "assets/audio/workshop-hum.mp3": {
+      "path": "/manus-storage/public/game/sha256/c4497e00b4b642dbdef5176653addbbad8bd85db3e27355d79aa7bdeaa382239.mp3",
+      "sha256": "sha256:c4497e00b4b642dbdef5176653addbbad8bd85db3e27355d79aa7bdeaa382239",
+      "size": 40585,
+      "assetType": "audio",
+      "groupId": "audio"
+    },
+    "assets/models/hero-coupe.glb": {
+      "path": "/manus-storage/public/game/sha256/18c9a1a6b4e31108ec4144c9f733ec905d7279dfddf576f15b3a164dc3b3dc6b.glb",
+      "sha256": "sha256:18c9a1a6b4e31108ec4144c9f733ec905d7279dfddf576f15b3a164dc3b3dc6b",
+      "size": 11582920,
+      "assetType": "model",
+      "groupId": "models"
+    },
+    "assets/share/favicon.png": {
+      "path": "/manus-storage/public/game/sha256/59f7fa1831b18ae3128555f12c09f46aad7796fdd8faddb46dae14cf99139f16.png",
+      "sha256": "sha256:59f7fa1831b18ae3128555f12c09f46aad7796fdd8faddb46dae14cf99139f16",
+      "size": 8480,
+      "assetType": "image",
+      "groupId": "share"
+    },
+    "assets/share/og.png": {
+      "path": "/manus-storage/public/game/sha256/fd3018d4a916126f5a9cdf8fc8a52a9fb3e6d2e5dd363d17fd8627b5bcbbc44c.png",
+      "sha256": "sha256:fd3018d4a916126f5a9cdf8fc8a52a9fb3e6d2e5dd363d17fd8627b5bcbbc44c",
+      "size": 6792391,
+      "assetType": "image",
+      "groupId": "share"
+    }
+  }
 }
