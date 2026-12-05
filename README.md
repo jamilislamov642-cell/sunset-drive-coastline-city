@@ -50,6 +50,7 @@ This is a browser-playable 3D action-driving sandbox focused on atmosphere, move
 - Bluewater Skiff for a change of pace on the coast.
 - Enter and exit vehicles with a single interaction key.
 - Coastline Customs vehicle workshop and a Random Garage hidden inside the city.
+- **Velvet Tide**, a fictional adult-only nightlife lounge with a neon facade, bouncer silhouettes, animated lighting, and a discoverable entrance.
 
 ### Missions with momentum
 

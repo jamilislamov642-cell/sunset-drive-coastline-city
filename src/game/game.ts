@@ -82,6 +82,7 @@ export class Game {
   private readonly pedestrians: Pedestrian[] = []
   private readonly markers: THREE.Group[] = []
   private readonly planes: THREE.Group[] = []
+  private readonly venueLights: THREE.PointLight[] = []
   private readonly missions: Mission[] = [
     { name: 'Neon Courier', detail: 'Take the sealed drive from Harbor Market to the Meridian towers.', start: new THREE.Vector3(-44, 0, 70), target: new THREE.Vector3(32, 0, -42), reward: 850, accent: '#7ef9ff' },
     { name: 'Ghost Ride', detail: 'Recover the orange coupe before the tow drone locks it down.', start: new THREE.Vector3(32, 0, -42), target: new THREE.Vector3(94, 0, 16), reward: 1250, accent: '#ffb35c' },
@@ -291,6 +292,56 @@ export class Game {
     const garageSign = label('RANDOM GARAGE', '#ffc57f', 0.37)
     garageSign.position.set(12, 6.4, 107)
     this.city.add(garageSign)
+
+    const club = new THREE.Group()
+    const shell = new THREE.MeshStandardMaterial({ color: '#17172b', roughness: 0.52, metalness: 0.28 })
+    const wall = box(24, 7, 0.7, shell)
+    wall.position.set(0, 3.5, -100)
+    const sideL = box(0.7, 7, 16, shell)
+    sideL.position.set(-11.7, 3.5, -92)
+    const sideR = box(0.7, 7, 16, shell)
+    sideR.position.set(11.7, 3.5, -92)
+    const roof = box(25, 0.45, 17, NEON)
+    roof.position.set(0, 7.25, -92)
+    const canopy = box(20, 0.5, 3.4, CORAL)
+    canopy.position.set(0, 6.25, -100.8)
+    const doorway = box(5.5, 4.5, 0.18, new THREE.MeshStandardMaterial({ color: '#0b1020', emissive: '#5d174c', emissiveIntensity: 1.5, toneMapped: false }))
+    doorway.position.set(0, 2.25, -100.42)
+    const doorGlow = box(6.2, 4.9, 0.12, new THREE.MeshStandardMaterial({ color: '#ff82c7', emissive: '#ff3ea6', emissiveIntensity: 3, toneMapped: false, transparent: true, opacity: 0.42 }))
+    doorGlow.position.set(0, 2.45, -100.55)
+    const signBar = box(17, 0.28, 0.28, NEON)
+    signBar.position.set(0, 5.7, -101.15)
+    const clubSign = label('VELVET TIDE', '#ff9bd5', 0.58)
+    clubSign.position.set(0, 9.25, -99.9)
+    const clubSub = label('ADULT NIGHTLIFE  •  LOUNGE & SHOWS', '#ffd3ea', 0.22)
+    clubSub.position.set(0, 8.35, -99.9)
+    club.add(wall, sideL, sideR, roof, canopy, doorway, doorGlow, signBar, clubSign, clubSub)
+
+    for (const x of [-8.8, 8.8]) {
+      const post = box(0.35, 5.3, 0.35, CORAL)
+      post.position.set(x, 2.65, -100.65)
+      club.add(post)
+      const lamp = new THREE.PointLight(x < 0 ? '#ff4aa9' : '#63efff', 18, 22, 2)
+      lamp.position.set(x, 4.2, -102)
+      this.venueLights.push(lamp)
+      club.add(lamp)
+    }
+
+    for (const x of [-4.2, 4.2]) {
+      const bouncer = new THREE.Group()
+      const body = box(0.7, 1.8, 0.45, new THREE.MeshStandardMaterial({ color: '#111522', roughness: 0.85 }))
+      body.position.y = 0.9
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), new THREE.MeshStandardMaterial({ color: '#8b5e52', roughness: 0.9 }))
+      head.position.y = 2.08
+      bouncer.add(body, head)
+      bouncer.position.set(x, 0, -99.7)
+      club.add(bouncer)
+    }
+
+    const lounge = box(15, 0.18, 2.4, new THREE.MeshStandardMaterial({ color: '#552345', roughness: 0.7 }))
+    lounge.position.set(0, 0.22, -97.5)
+    club.add(lounge)
+    this.city.add(club)
   }
 
   private buildPlayer(): void {
@@ -454,6 +505,7 @@ export class Game {
       plane.position.z += dt * (1.2 + i * 0.6)
       if (plane.position.x < -10) { plane.position.x = 155 + i * 18; plane.position.z = 100 + i * 18 }
     }
+    for (const [i, light] of this.venueLights.entries()) light.intensity = 13 + Math.sin(this.time * 3.2 + i * Math.PI) * 5
     for (const v of this.vehicles) {
       if (v.parked || v.boat) continue
       v.root.position.x += Math.sin(v.heading) * v.speed * dt
@@ -543,6 +595,13 @@ export class Game {
     const garage = new THREE.Vector3(7, 0, 91)
     if (p.distanceTo(garage) < 12) {
       this.toast = 'Random Garage discovered • new parts inside'
+      this.toastTimer = 3
+      this.audio.play('ui')
+      return
+    }
+    const velvetTide = new THREE.Vector3(0, 0, -99)
+    if (p.distanceTo(velvetTide) < 12) {
+      this.toast = 'Velvet Tide • adult nightlife lounge discovered'
       this.toastTimer = 3
       this.audio.play('ui')
     }
