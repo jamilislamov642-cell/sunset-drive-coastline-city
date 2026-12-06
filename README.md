@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jamilislamov642-cell.github.io/sunset-drive-coastline-city/"><strong>Play on GitHub Pages</strong></a>
+  <a href="https://sunsetdrive-khatlngy.manus.game"><strong>Play the game now</strong></a>
   ·
   <a href="https://sunsetdrive-khatlngy.manus.game">Manus preview</a>
   ·
@@ -87,9 +87,11 @@ This is a browser-playable 3D action-driving sandbox focused on atmosphere, move
 
 ## Play from GitHub
 
-The repository includes a self-contained production build under `docs/game/` and a polished launch page for GitHub Pages:
+The repository includes a self-contained production build under `docs/game/`, a polished launch page under `docs/`, and a GitHub Actions workflow under `.github/workflows/pages.yml`.
 
-**[Launch the GitHub Pages game](https://jamilislamov642-cell.github.io/sunset-drive-coastline-city/)**
+**[Play the working hosted preview now](https://sunsetdrive-khatlngy.manus.game)**
+
+To activate the GitHub Pages mirror, open **Settings → Pages**, choose **GitHub Actions** as the source, and save. GitHub does not allow the current account connector to create that repository setting through the API, which is why the Pages URL initially returned 404.
 
 In the game, press `M` or choose **OPEN CITY MAP** to see the island layout, districts, contracts, landmarks, and venue markers.
 
